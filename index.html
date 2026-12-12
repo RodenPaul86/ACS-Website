@@ -736,7 +736,7 @@
       </div>
       <div class="cta-right">
         <h3>Get Connected With Us</h3>
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="6a7d5b41-cc40-45cf-87d7-ad0600c74eb6">
           <div class="form-group">
             <div class="input-wrapper">
@@ -772,8 +772,34 @@
               <textarea name="message" placeholder="Please describe the issue you're experiencing, such as warning lights, unusual noises, poor performance, or routine maintenance..." required></textarea>
             </div>
           </div>
+          
+          <!-- hCaptcha -->
+           <div 
+           class="h-captcha"
+           data-captcha="true"
+           data-theme="dark"
+           data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2">
+          </div>
           <button type="submit" class="btn-send">Send Message</button>
         </form>
+        
+        <!-- Web3Forms Script -->
+         <script src="https://web3forms.com/client/script.js" async defer></script>
+         
+         <!-- CAPTCHA Validation -->
+          <script>
+          document.getElementById('contact-form').addEventListener('submit', function(e) {
+            const captchaResponse = this.querySelector(
+              'textarea[name="h-captcha-response"]'
+            );
+
+            if (!captchaResponse || !captchaResponse.value.trim()) {
+              e.preventDefault();
+              alert('Please complete the CAPTCHA before submitting your message.');
+            }
+            });
+            </script>
+            
         <script>document.getElementById('access_key_input').value = CONFIG.web3formsKey;</script>
       </div>
     </div>
